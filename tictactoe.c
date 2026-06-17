@@ -62,7 +62,7 @@ bool checkdiagonals(char symbol)
     count = 0;
     for (int rows = 0, col = 2; rows < gridsize; rows++, col--)
     {
-        if (board[rows][col] == gridsize)
+        if (board[rows][col] == symbol)
         {
             count++;
         }
@@ -118,23 +118,19 @@ int main()
     {
         printBoard(); // Print the current state of the board
         printf("Player %c, enter your move (row and column): ", currentplayer);
-        scanf("%d %d", &rows, &col);
-
-        // Check if the move is valid
-        if (rows >= 0 && rows < gridsize && col >= 0 && col < gridsize && board[rows][col] == ' ')
-        {
-            board[rows][col] = currentplayer; // Place the player's symbol on the board
-            moves++;
-        }
-        // // check for invalid input
+        // check for valid input
         if (scanf("%d %d", &rows, &col) != 2)
         {
             printf("Invalid input! Please enter numbers.\n");
-
             while (getchar() != '\n')
                 ; // clear buffer
-
             continue;
+        }
+        // Check if the move is valid
+        if (rows >= 0 && rows < gridsize && col >= 0 && col < gridsize && board[rows][col] == ' ')
+        {
+            board[rows][col] = currentplayer;
+            moves++;
         }
         // Check for a winner
         if (iswinner(currentplayer))
@@ -151,6 +147,7 @@ int main()
             currentplayer = player_X;
     }
     printBoard();             // Print the final board
-    printf("It's a draw!\n"); // If no winner, it's a draw
+    printf("It's a draw!\n"); // If no winner
     return 0;
 }
+     
