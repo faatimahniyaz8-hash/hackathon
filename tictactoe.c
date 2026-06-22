@@ -75,14 +75,7 @@ bool checkdiagonals(char symbol)
 }
 bool iswinner(char symbol)
 {
-    if (checkrows(symbol) || checkcols(symbol) || checkdiagonals(symbol))
-    {
-        return 1;
-    }
-    else
-    {
-        return 0;
-    }
+    return (checkrows(symbol) || checkcols(symbol) || checkdiagonals(symbol));
 }
 void printBoard()
 {
